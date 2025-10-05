@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+jinja2
+sqlalchemy
+python-dotenv
+google-generativeai
+pypdf
+python-docx
+chromadb
+pytesseract
+pdf2image
+Pillow
+numpy

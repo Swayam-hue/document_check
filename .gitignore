@@ -1,0 +1,6 @@
+.env13/
+__pycache__
+*.db
+.env
+chroma_db_v2
+chroma_db

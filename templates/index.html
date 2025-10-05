@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KMRL Email Intelligence Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+    <div class="container mx-auto p-4 md:p-8">
+        <header class="bg-blue-800 text-white p-6 rounded-lg shadow-md mb-8">
+            <h1 class="text-3xl font-bold">KMRL Email Intelligence Dashboard</h1>
+            <p class="text-blue-200 mt-1">Automated Ingestion & Analysis Pipeline</p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <h2 class="text-xl font-semibold mb-3 text-gray-700">Actions</h2>
+                <form action="/fetch-emails" method="post">
+                    <button type="submit" class="w-full bg-green-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-green-700 transition duration-300">
+                        Fetch New Emails
+                    </button>
+                </form>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-md md:col-span-2">
+                 <h2 class="text-xl font-semibold mb-3 text-gray-700">Semantic Search</h2>
+                 <form action="/search" method="get" class="flex items-center">
+                    <input type="text" name="query" placeholder="Search for concepts like 'monsoon safety protocols'..." class="w-full p-3 border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                    <button type="submit" class="bg-blue-600 text-white font-bold py-3 px-6 rounded-r-lg hover:bg-blue-700 transition duration-300">Search</button>
+                 </form>
+            </div>
+        </div>
+
+        <main class="bg-white p-6 rounded-lg shadow-md">
+             <h2 class="text-2xl font-semibold mb-4 text-gray-800 border-b pb-2">
+                {% if search_query %}
+                    Search Results for: <span class="text-blue-600 font-bold">{{ search_query }}</span>
+                {% else %}
+                    Processed Documents
+                {% endif %}
+            </h2>
+            
+            {% if not emails %}
+                <div class="text-center text-gray-500 py-10">
+                    <p>No processed emails to display.</p>
+                    <p class="mt-2">Click "Fetch New Emails" to get started.</p>
+                </div>
+            {% else %}
+                <div class="space-y-6">
+                    {% for email in emails %}
+                        <div class="border border-gray-200 rounded-lg p-5 hover:shadow-lg transition duration-300">
+                            <div class="flex justify-between items-start">
+                                <h3 class="text-lg font-bold text-gray-900">{{ email.subject }}</h3>
+                                {% if email.urgency == 'Urgent' %}
+                                    <span class="bg-red-100 text-red-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded-full">URGENT</span>
+                                {% else %}
+                                    <span class="bg-gray-100 text-gray-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded-full">NORMAL</span>
+                                {% endif %}
+                            </div>
+                            <div class="text-sm text-gray-500 mt-1 mb-3">
+                                <strong>From:</strong> {{ email.sender }} | 
+                                <strong>Department:</strong> <span class="font-semibold text-blue-700">{{ email.department }}</span>
+                            </div>
+                            <p class="text-gray-700">{{ email.summary }}</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </main>
+    </div>
+</body>
+</html>
