@@ -70,9 +70,12 @@ EMAIL_PASS="<16_key_password>"
 - [x] Load new or unseen emails on startup
 - [x] Processes PDFs (.pdf), Word (.docx) or Text (.txt) files
 - [x] Processes scanned documents using EasyOCR
+- [x] Swapped EasyOCR with teserract, works when deployed
+- [x] Project is pushed onto docker for running 
 
 ### Issues
-- [ ] EasyOCR is very slow - requires GPU for fast but when deployed GPU is not available - so some kind of preprocessing is required.
+- [x] EasyOCR is very slow - requires GPU for fast but when deployed GPU is not available - so some kind of preprocessing is required.
+- [ ] Processing on Docker Server is slow to response while its running well n fast on local, need alternative server approach.
 - [ ] Search option is not working properly.
 - [ ] "Normal" or "Urgent" tagging for mails is being done by Gemini model - not accurate - need for a binary classifier.
 
