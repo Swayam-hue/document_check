@@ -237,7 +237,7 @@ async def startup_event():
     finally:
         db.close()
 
-@app.get("/", response_class=HTMLResponse)
+@app.api_route("/", response_class=HTMLResponse, methods=["GET", "HEAD"])
 def root(request: Request, db: Session = Depends(get_db)):
     emails = db.query(ProcessedEmail).order_by(ProcessedEmail.received_at.desc()).all()
     return templates.TemplateResponse("index.html", {"request": request, "emails": emails})
@@ -251,17 +251,13 @@ def trigger_fetch_emails(db: Session = Depends(get_db)):
 def search(request: Request, query: str, db: Session = Depends(get_db)):
     if not query:
         return RedirectResponse(url="/")
-    
     print(f"\n--- SEMANTIC SEARCH INITIATED for query: '{query}' ---")
     query_embedding = genai.embed_content(model=embedding_model_name, content=query, task_type="retrieval_query")['embedding']
     results = collection.query(query_embeddings=[query_embedding], n_results=10)
-    
     ids = [int(id) for id in results['ids'][0]]
     if not ids:
         return templates.TemplateResponse("index.html", {"request": request, "emails": [], "search_query": query})
-
     found_emails = db.query(ProcessedEmail).filter(ProcessedEmail.id.in_(ids)).all()
     ordered_emails = sorted(found_emails, key=lambda e: ids.index(e.id))
-    
     return templates.TemplateResponse("index.html", {"request": request, "emails": ordered_emails, "search_query": query})
 
